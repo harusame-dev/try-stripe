@@ -6,6 +6,7 @@ import { prints, Tee } from "../product-card/tee";
 import { cartAtom, useCart, type CartItem } from "../use-cart";
 import { DecrementButton } from "./decrement-button";
 import { IncrementButton } from "./increment-button";
+import { PurchaseButton } from "./purchase-button";
 
 export type CartProduct = {
   code: string;
@@ -93,15 +94,7 @@ export function CartPresenter({
             </dd>
           </div>
         </dl>
-        <button
-          type="button"
-          className="h-11 w-full bg-zinc-900 text-sm font-medium text-white transition-colors hover:bg-accent"
-        >
-          購入手続きへ
-        </button>
-        <p className="font-mono text-[11px] leading-5 text-zinc-400">
-          決済はまだ実装されていません。
-        </p>
+        <PurchaseButton />
       </aside>
     </section>
   );

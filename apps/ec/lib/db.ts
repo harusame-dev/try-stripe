@@ -15,9 +15,27 @@ export interface StockTable {
   updated_at: Generated<Date>;
 }
 
+export interface OrdersTable {
+  order_id: string;
+  status: "reserved" | "paid" | "expired";
+  stripe_checkout_session_id: string;
+  expires_at: Date;
+  created_at: Date;
+}
+
+export interface OrderItemsTable {
+  order_id: string;
+  index: number;
+  product_code: string;
+  quantity: number;
+  price: number;
+}
+
 export interface Database {
   product: ProductTable;
   stock: StockTable;
+  orders: OrdersTable;
+  order_items: OrderItemsTable;
 }
 
 function createDb() {

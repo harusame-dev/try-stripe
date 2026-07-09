@@ -2,6 +2,7 @@
 
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 import { cn } from "@/lib/utils";
 import { useCart } from "./use-cart";
 import styles from "./add-to-cart-button.module.css";
@@ -15,12 +16,15 @@ export function AddToCartButton({
   code: string;
   stock: number;
 }) {
+  const hydrated = useHydrated();
   const { items, add } = useCart();
   const [addCount, setAddCount] = useState(0);
   const timerRef = useRef<number | null>(null);
 
   const inCart = items.find((item) => item.code === code)?.qty ?? 0;
-  const reachedLimit = inCart >= stock;
+  // カートの中身はクライアントでしか確定しないため、
+  // ハイドレーション完了まではデフォルトの「購入する」状態で表示する
+  const reachedLimit = hydrated && inCart >= stock;
 
   useEffect(() => {
     return () => {

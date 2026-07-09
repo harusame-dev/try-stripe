@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:migrate:local": "migrate -path db/migrations -database \"postgresql://postgres:postgres@127.0.0.1:54342/postgres?sslmode=disable\" up"
   },
   "keywords": [],
   "author": "",
